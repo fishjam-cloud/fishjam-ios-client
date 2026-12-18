@@ -8,11 +8,8 @@ let package = Package(
         .library(name: "FishjamClient", targets: ["FishjamClient"])
     ],
     dependencies: [
-        // Tag v124.0.2.4. SPM cannot use that four-part tag as a version, so this is the tag's commit.
-        .package(
-            url: "https://github.com/fishjam-cloud/webrtc",
-            revision: "60a24e02ee64a5ef465fc3b6017e633140473a8d"
-        )
+        // Same commit as git tag v124.0.2.4. v124.0.2-4 is the version Swift Package Manager can resolve.
+        .package(url: "https://github.com/fishjam-cloud/webrtc", exact: "124.0.2-4")
     ],
     targets: [
         .target(
@@ -37,8 +34,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "FishjamCore",
-            url: "https://github.com/fishjam-cloud/ios-client/releases/download/0.31.0/FishjamCore.xcframework.zip",
-            checksum: "163890ce93a07500ff1aac3bc395ef75a52de372ba2d7aa28174199e7485a9b7"
+            url: "https://github.com/fishjam-cloud/ios-client/releases/download/0.31.1/FishjamCore.xcframework.zip",
+            checksum: "83479a4c236baded805c2dba6f6326d45de7af5ca31489506c8dfb80bfd93859"
         )
     ]
 )
